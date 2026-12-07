@@ -281,7 +281,7 @@
       apiKey:'AIzaSyA65sFJq3vf24a-1VbpYBHCgpEAk--exAA',
       authDomain:'pizzadejuank.firebaseapp.com',
       projectId:'pizzadejuank',
-      storageBucket:'pizzadejuank.firebasestorage.app',
+      storageBucket:'pizzadejuank.appspot.com',
       messagingSenderId:'856650093973',
       appId:'1:856650093973:web:a4cd3ad8e863617706d29c'
     };
@@ -292,9 +292,9 @@
     function obtenerAlmacenamiento(){
       if(!almacenamientoPendiente){
         almacenamientoPendiente=import('https://www.gstatic.com/firebasejs/13.1.0/firebase-storage.js')
-          .then(({getStorage,ref,uploadBytesResumable,getDownloadURL,setMaxUploadRetryTime})=>{
+          .then(({getStorage,ref,uploadBytesResumable,getDownloadURL})=>{
             const storage=getStorage(app);
-            setMaxUploadRetryTime(storage,30000);
+            storage.maxUploadRetryTime=30000;
             return {storage,ref,uploadBytesResumable,getDownloadURL};
           }).catch(error=>{
             almacenamientoPendiente=null;
